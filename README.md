@@ -23,3 +23,22 @@ uv run cmd/event-processor/main.py
 # produce report 
 go run cmd/reporter/main.go
 ```
+
+## Run with Temporal
+
+1. Start Temporal server locally:
+```bash
+temporal server start-dev
+```
+
+3. Run the workers:
+```bash
+go run worker/main.go
+uv run worker/python_worker.py
+```
+
+4. Create the schedule (in another terminal):
+```bash
+go run schedule/main.go
+```
+
