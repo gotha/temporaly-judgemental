@@ -10,6 +10,8 @@
     flake-utils.lib.eachDefaultSystem (system:
       let pkgs = nixpkgs.legacyPackages.${system};
       in {
-        devShells.default = pkgs.mkShell { buildInputs = with pkgs; [ go ]; };
+        devShells.default = pkgs.mkShell {
+          buildInputs = with pkgs; [ go python312 temporal-cli uv ];
+        };
       });
 }
